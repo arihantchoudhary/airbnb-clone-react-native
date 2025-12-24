@@ -14,46 +14,45 @@ const Layout = () => {
         },
       }}>
       <Tabs.Screen
-        name="index"
+        name="profile"
         options={{
-          tabBarLabel: 'Explore',
-          tabBarIcon: ({ size, color }) => <Ionicons name="search" size={size} color={color} />,
+          tabBarLabel: 'Profile',
+          headerShown: false,
+          tabBarIcon: ({ size, color }) => (
+            <Ionicons name="person-circle-outline" size={size} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="whishlists"
         options={{
           tabBarLabel: 'Wishlists',
+          headerShown: false,
           tabBarIcon: ({ size, color }) => (
-            <Ionicons name="heart-outline" size={size} color={color} />
+            <Ionicons name="list-outline" size={size} color={color} />
           ),
+        }}
+      />
+      <Tabs.Screen
+        name="index"
+        options={{
+          tabBarLabel: 'Gift Store',
+          headerShown: false,
+          tabBarIcon: ({ size, color }) => <Ionicons name="storefront" size={size} color={color} />,
         }}
       />
       <Tabs.Screen
         name="trips"
         options={{
-          tabBarLabel: 'Trips',
-          tabBarIcon: ({ size, color }) => <FontAwesome5 name="airbnb" size={size} color={color} />,
+          tabBarLabel: 'Discover',
+          headerShown: false,
+          tabBarIcon: ({ size, color }) => <Ionicons name="search" size={size} color={color} />,
         }}
       />
       <Tabs.Screen
         name="inbox"
         options={{
-          tabBarLabel: 'Inbox',
-          tabBarIcon: ({ size, color }) => (
-            <MaterialCommunityIcons name="message-outline" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          tabBarLabel: 'Profile',
-
-          headerShown: false,
-          tabBarIcon: ({ size, color }) => (
-            <Ionicons name="person-circle-outline" size={size} color={color} />
-          ),
+          href: null,
         }}
       />
     </Tabs>

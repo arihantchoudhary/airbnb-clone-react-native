@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Colors from '@/constants/Colors';
 import ModalHeaderText from '@/components/ModalHeaderText';
 import { TouchableOpacity } from 'react-native';
+import { initDatabase } from '@/services/database/wishlistDb';
 
 const CLERK_PUBLISHABLE_KEY = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 // Cache the Clerk JWT
@@ -47,6 +48,13 @@ export default function RootLayout() {
       SplashScreen.hideAsync();
     }
   }, [loaded]);
+
+  // Initialize database on app start
+  useEffect(() => {
+    initDatabase()
+      .then(() => console.log('Database initialized successfully'))
+      .catch((error) => console.error('Database initialization error:', error));
+  }, []);
 
   if (!loaded) {
     return null;
@@ -89,6 +97,37 @@ function RootLayoutNav() {
       />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="listing/[id]" options={{ headerTitle: '' }} />
+      <Stack.Screen name="wishlist/[id]" options={{ headerTitle: '' }} />
+      <Stack.Screen
+        name="(modals)/add-list"
+        options={{
+          presentation: 'modal',
+          title: 'Create Wishlist',
+          headerTitleStyle: {
+            fontFamily: 'mon-sb',
+          },
+          headerLeft: () => (
+            <TouchableOpacity onPress={() => router.back()}>
+              <Ionicons name="close-outline" size={28} />
+            </TouchableOpacity>
+          ),
+        }}
+      />
+      <Stack.Screen
+        name="(modals)/add-item"
+        options={{
+          presentation: 'modal',
+          title: 'Add Item',
+          headerTitleStyle: {
+            fontFamily: 'mon-sb',
+          },
+          headerLeft: () => (
+            <TouchableOpacity onPress={() => router.back()}>
+              <Ionicons name="close-outline" size={28} />
+            </TouchableOpacity>
+          ),
+        }}
+      />
       <Stack.Screen
         name="(modals)/booking"
         options={{
